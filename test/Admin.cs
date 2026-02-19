@@ -12,9 +12,9 @@ namespace test
   
         private static string file = "movies.txt";
 
-        public static List<Movie> LoadMovies()
+        public static List<Film> LoadMovies()
         {
-            List<Movie> movies = new List<Movie>();
+            List<Film> movies = new List<Film>();
 
             if (!File.Exists(file)) return movies;
 
@@ -27,7 +27,7 @@ namespace test
                 {
                     string[] p = line.Split('|');
 
-                    movies.Add(new Movie
+                    movies.Add(new Film
                     {
                         Naziv = p[0],
                         Redatelj = p[1],
@@ -63,10 +63,10 @@ namespace test
             return lines;
         }
 
-        public static List<Movie> SearchByTitleOrDirector(string query)
+        public static List<Film> SearchByTitleOrDirector(string query)
         {
-            List<Movie> all = LoadMovies();
-            List<Movie> result = new List<Movie>();
+            List<Film> all = LoadMovies();
+            List<Film> result = new List<Film>();
 
             foreach (var m in all)
             {
@@ -85,7 +85,7 @@ namespace test
         {
             Dictionary<string, int> stats = new Dictionary<string, int>();
 
-            foreach (Movie m in LoadMovies())
+            foreach (Film m in LoadMovies())
             {
                 if (!stats.ContainsKey(m.Zanr))
                     stats.Add(m.Zanr, 0);

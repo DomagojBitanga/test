@@ -19,6 +19,22 @@ namespace test
         {
             get; set;
         }
+        public string Zanr
+        {
+            get; set;
+        }
+        public int Trajanje
+        {
+            get; set;
+        }
+        public bool Pogledano
+        {
+            get; set;
+        }
+        public override string ToString()
+        {
+            return $"{Naziv}|{Redatelj}|{Godina}|{Zanr}|{Trajanje}|{Pogledano}";
+        }
 
     }
 }
